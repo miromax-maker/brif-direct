@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Бриф на запуск рекламы в Яндекс.Директе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --ink: #18202A;
+      --muted: #5B6572;
+      --subtle: #7B8694;
+      --line: #E2E6EC;
+      --line-strong: #C9D1DC;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #EFF4FF;
+      --done: #15803D;
+      --done-soft: #ECFDF3;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top progress hairline */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(24, 32, 42, 0.06);
+      z-index: 40;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 220ms var(--ease-out);
+    }
+
+    /* Mobile sticky bar */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 3px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 11px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-bar-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-bar-count {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Page layout: left sticky rail + main writing sheet */
+    .layout {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 40px 24px 88px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 690px);
+      gap: 44px;
+      align-items: start;
+      justify-content: center;
+    }
+
+    /* Left rail */
+    .rail {
+      position: sticky;
+      top: 36px;
+      padding-top: 8px;
+    }
+
+    .rail-summary {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rail-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .rail-counter {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .rail-counter span {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .rail-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rail-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      margin: 0 -10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.35;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .rail-link:hover {
+        background: rgba(24, 32, 42, 0.045);
+        color: var(--ink);
+      }
+    }
+
+    .rail-link.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 500;
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    .rail-pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--subtle);
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: rgba(24, 32, 42, 0.05);
+      flex-shrink: 0;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .rail-pill.is-done {
+      background: var(--done-soft);
+      color: var(--done);
+    }
+
+    .rail-save {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--subtle);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--done);
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    /* Main writing sheet */
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 44px 48px 40px;
+    }
+
+    .sheet-header {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(25px, 3.4vw, 32px);
+      line-height: 1.18;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .intro {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .meta-row {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 28px;
+    }
+
+    .section:first-of-type {
+      padding-top: 4px;
+    }
+
+    .section:last-of-type {
+      border-bottom: 0;
+      padding-bottom: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .section-num {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 22px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    /* Questions */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-num {
+      color: var(--subtle);
+      font-weight: 500;
+      min-width: 22px;
+      flex-shrink: 0;
+    }
+
+    .field-hint {
+      margin: 0;
+      padding-left: 30px;
+      font-size: 13.8px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .field-hint strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .input-wrap {
+      padding-left: 30px;
+      margin-top: 2px;
+    }
+
+    .meta-row .field-label {
+      font-size: 13.5px;
+      color: var(--muted);
+      gap: 0;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: #FAFBFD;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 11px 13px;
+      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    textarea {
+      min-height: 74px;
+      resize: none;
+      overflow-y: hidden;
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      color: #96A0AD;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      input[type="text"]:hover,
+      textarea:hover {
+        border-color: var(--line-strong);
+      }
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .field.is-filled .q-num {
+      color: var(--done);
+    }
+
+    /* Checkboxes (Access section) */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #FAFBFD;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .check-item:hover {
+        border-color: var(--line-strong);
+        background: var(--surface);
+      }
+    }
+
+    .check-item:has(input:checked) {
+      background: var(--done-soft);
+      border-color: rgba(21, 128, 61, 0.32);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--done);
+      border-color: var(--done);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "";
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-0.5px, -0.5px);
+    }
+
+    .check-item input[type="checkbox"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .check-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .check-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .check-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Footer actions */
+    .actions-box {
+      margin-top: 28px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .actions-note {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 140ms var(--ease-out);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+    }
+
+    .btn-primary.is-copied {
+      background: var(--done);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-secondary:hover {
+        background: var(--bg);
+      }
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      margin-left: auto;
+      padding: 0 12px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-ghost:hover {
+        color: var(--ink);
+        background: rgba(24, 32, 42, 0.045);
+      }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(12px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 18px;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(24, 32, 42, 0.18);
+      z-index: 60;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .mobile-bar {
+        display: flex;
+      }
+
+      .layout {
+        display: block;
+        max-width: 100%;
+        padding: 16px 12px 64px;
+      }
+
+      .rail {
+        display: none;
+      }
+
+      .sheet {
+        padding: 24px 18px 26px;
+        border-radius: 12px;
+        min-width: 0;
+        width: 100%;
+      }
+
+      .meta-row {
+        grid-template-columns: 1fr;
+      }
+
+      .field-hint,
+      .input-wrap {
+        padding-left: 0;
+      }
+
+      .actions-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-ghost {
+        margin-left: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .progress-fill,
+      .btn,
+      .toast,
+      .check-item input[type="checkbox"] {
+        transition: opacity 120ms ease, background-color 120ms ease;
+      }
+      .btn:active {
+        transform: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+      .progress-track,
+      .mobile-bar,
+      .rail,
+      .actions-box,
+      .toast {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+        padding: 0;
+        max-width: none;
+      }
+      .sheet {
+        border: 0;
+        padding: 0;
+      }
+      textarea,
+      input[type="text"] {
+        border: 1px solid #CBD5E1;
+        background: #FFFFFF;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="mobile-bar">
+    <div class="mobile-bar-title">Бриф на запуск Яндекс.Директа</div>
+    <div class="mobile-bar-count" id="mobileCount">0 из 16</div>
+  </div>
+
+  <div class="layout">
+    <aside class="rail" aria-label="Разделы брифа">
+      <div class="rail-summary">
+        <div class="rail-label">Заполнено вопросов</div>
+        <div class="rail-counter"><b id="railDone">0</b> <span>из 16</span></div>
+      </div>
+
+      <ul class="rail-nav" id="railNav">
+        <li><a class="rail-link is-active" href="#sec-1"><span>1. Продукт и экономика</span><span class="rail-pill" data-sec-pill="sec-1">0/5</span></a></li>
+        <li><a class="rail-link" href="#sec-2"><span>2. Аудитория и рамки</span><span class="rail-pill" data-sec-pill="sec-2">0/5</span></a></li>
+        <li><a class="rail-link" href="#sec-3"><span>3. Метрика и заявки</span><span class="rail-pill" data-sec-pill="sec-3">0/3</span></a></li>
+        <li><a class="rail-link" href="#sec-4"><span>4. Опыт и материалы</span><span class="rail-pill" data-sec-pill="sec-4">0/3</span></a></li>
+        <li><a class="rail-link" href="#sec-5"><span>5. Доступы</span><span class="rail-pill" data-sec-pill="sec-5">0/3</span></a></li>
+      </ul>
+
+      <div class="rail-save" id="saveStatus">
+        <span class="save-dot" aria-hidden="true"></span>
+        <span>Черновик сохраняется сам</span>
+      </div>
+    </aside>
+
+    <main class="sheet">
+      <header class="sheet-header">
+        <h1>Бриф на запуск рекламы в Яндекс.Директе</h1>
+        <p class="intro">Только самое необходимое для старта. Можно заполнять не всё сразу — ответы автоматически сохраняются в браузере, а в конце их удобно скопировать в сообщение или скачать файлом.</p>
+
+        <div class="meta-row">
+          <div class="field">
+            <label class="field-label" for="meta-company">Проект или сайт</label>
+            <input type="text" id="meta-company" data-key="meta_company" placeholder="Название компании или домен">
+          </div>
+          <div class="field">
+            <label class="field-label" for="meta-contact">Кто заполнял</label>
+            <input type="text" id="meta-contact" data-key="meta_contact" placeholder="Имя, контакт">
+          </div>
+        </div>
+      </header>
+
+      <form id="briefForm" novalidate>
+        <!-- Раздел 1 -->
+        <section class="section" id="sec-1" data-section="sec-1">
+          <div class="section-head">
+            <span class="section-num">1</span>
+            <h2 class="section-title">Продукт, оффер и экономика</h2>
+          </div>
+
+          <div class="q-list">
+            <div class="field">
+              <label class="field-label" for="q1"><span class="q-num">1.</span><span>Что продвигаем в первую очередь?</span></label>
+              <p class="field-hint">Какие 1–3 товара или услуги самые маржинальные и приоритетные, а что точно не берём в рекламу на старте.</p>
+              <div class="input-wrap">
+                <textarea id="q1" data-q="1" data-sec="sec-1" data-title="Что продвигаем в первую очередь" placeholder="Например: основные направления, высокомаржинальные услуги, что исключить"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="q2"><span class="q-num">2.</span><span>Куда ведём трафик?</span></label>
+              <p class="field-hint">Ссылки на сайт или конкретные посадочные страницы. Есть ли товарный фид (YML/CSV) и карточка организации в Яндекс Бизнесе (Картах).</p>
+              <div class="input-wrap">
+                <textarea id="q2" data-q="2" data-sec="sec-1" data-title="Куда ведём трафик" placeholder="Ссылки на страницы, наличие фида и карточки на Картах"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="q3"><span class="q-num">3.</span><span>Экономика и предельная цена заявки</span></label>
+              <p class="field-hint">Средний чек, примерная прибыль с клиента и конверсия из заявки в оплату. Сколько максимум готовы платить за реального лида или договор, чтобы реклама окупалась.</p>
+              <div class="input-wrap">
+                <textarea id="q3" data-q="3" data-sec="sec-1" data-title="Экономика и предельная цена заявки" placeholder="Средний чек, маржа, допустимая цена заявки или клиента"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="q4"><span class="q-num">4.</span><span>Бюджет на старт</span></label>
+              <p class="field-hint">Сколько планируете тратить на рекламу в месяц (с учётом НДС 20%) и готовы ли заложить <strong>2–3 недели</strong> на обучение стратегий без резких остановок.</p>
+              <div class="input-wrap">
+                <textarea id="q4" data-q="4" data-sec="sec-1" data-title="Бюджет на старт" placeholder="Плановый бюджет в месяц и горизонт теста"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="q5"><span class="q-num">5.</span><span>Оффер и 3–5 реальных преимуществ</span></label>
+              <p class="field-hint">Почему клиент должен выбрать вас, а не конкурентов: конкретные цифры, сроки, гарантии, рассрочка, кейсы. Всё обещанное в рекламе должно быть видно на посадочной странице.</p>
+              <div class="input-wrap">
+                <textarea id="q5" data-q="5" data-sec="sec-1" data-title="Оффер и реальные преимущества" placeholder="Главное предложение и сильные факты, которые можно вынести в объявления"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Раздел 2 -->
+        <section class="section" id="sec-2" data-section="sec-2">
+          <div class="section-head">
+            <span class="section-num">2</span>
+            <h2 class="section-title">Целевая аудитория, конкуренты и рамки</h2>
+          </div>
+
+          <div class="q-list">
+            <div class="field">
+              <label class="field-label" for="q6"><span class="q-num">6.</span><span>Кто ваш целевой клиент — и кто точно не ваш?</span></label>
+              <p class="field-hint">B2C или B2B, кто принимает решение о покупке, кого важно сразу отсечь минус-словами и таргетингом.</p>
+              <div class="input-wrap">
+                <textarea id="q6" data-q="6" data-sec="sec-2" data-title="Целевой клиент и кто не подходит" placeholder="Портрет покупателя и кого точно не привлекаем"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="q7"><span class="q-num">7.</span><span>Язык клиента и главные возражения</span></label>
+              <p class="field-hint">Какими 3–5 фразами клиенты сами ищут вашу услугу или товар, и какие 2–3 сомнения чаще всего мешают оставить заявку.</p>
+              <div class="input-wrap">
+                <textarea id="q7" data-q="7" data-sec="sec-2" data-title="Язык клиента и главные возражения" placeholder="Как люди формулируют запрос и что их останавливает перед покупкой"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="q8"><span class="q-num">8.</span><span>Главные конкуренты</span></label>
+              <p class="field-hint">2–3 прямых конкурента со ссылками на сайты — и чем вы объективно отличаетесь от них.</p>
+              <div class="input-wrap">
+                <textarea id="q8" data-q="8" data-sec="sec-2" data-title="Главные конкуренты" placeholder="Ссылки на 2–3 конкурента и ключевые отличия"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="q9"><span class="q-num">9.</span><span>География и график обработки заявок</span></label>
+              <p class="field-hint">По каким городам или районам показываем рекламу и в какие часы менеджеры реально быстро отвечают и перезванивают.</p>
+              <div class="input-wrap">
+                <textarea id="q9" data-q="9" data-sec="sec-2" data-title="География и график обработки заявок" placeholder="Города/регионы показа и рабочие часы отдела продаж"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="q10"><span class="q-num">10.</span><span>Ограничения по текстам</span></label>
+              <p class="field-hint">Что нельзя писать в объявлениях: точные цены, скидки, определённые формулировки или стоп-слова.</p>
+              <div class="input-wrap">
+                <textarea id="q10" data-q="10" data-sec="sec-2" data-title="Ограничения по текстам" placeholder="Что запрещено упоминать в рекламе"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Раздел 3 -->
+        <section class="section" id="sec-3" data-section="sec-3">
+          <div class="section-head">
+            <span class="section-num">3</span>
+            <h2 class="section-title">Яндекс.Метрика, заявки и защита от ложных конверсий</h2>
+          </div>
+
+          <div class="q-list">
+            <div class="field">
+              <label class="field-label" for="q11"><span class="q-num">11.</span><span>Что считаем настоящей целевой заявкой?</span></label>
+              <p class="field-hint">Как клиент связывается с вами (формы на сайте, звонки, мессенджеры, корзина) и какое действие подтверждает реального лида — например, отправка формы с номером телефона или звонок от 30 секунд. <strong>Важно:</strong> учитывать звонки от 30 секунд в настройке имеет смысл, только если есть конкретный онлайн-учёт этой метрики (коллтрекинг / Яндекс Бизнес); если такого учёта нет, указывать их целью не нужно.</p>
+              <div class="input-wrap">
+                <textarea id="q11" data-q="11" data-sec="sec-3" data-title="Что считаем настоящей целевой заявкой" placeholder="Какое конкретное действие считается лидом и учитываются ли звонки онлайн"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="q12"><span class="q-num">12.</span><span>Счётчик Метрики, CRM и коллтрекинг</span></label>
+              <p class="field-hint">Есть ли уже счётчик Яндекс.Метрики (номер) и настроенные цели. Используете ли CRM (Bitrix24, amoCRM и др.) и коллтрекинг для сверки продаж и передачи офлайн-конверсий.</p>
+              <div class="input-wrap">
+                <textarea id="q12" data-q="12" data-sec="sec-3" data-title="Счётчик Метрики, CRM и коллтрекинг" placeholder="Номер счётчика, какие цели уже стоят, какая CRM и есть ли коллтрекинг"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="q13"><span class="q-num">13.</span><span>Формы и защита от ботов</span></label>
+              <p class="field-hint">Есть ли антиспам или проверка номера в формах и отдельная страница «Спасибо» (или событие успешной отправки), чтобы автостратегии Директа обучались на реальных людях, а не на ботах и пустых попытках.</p>
+              <div class="input-wrap">
+                <textarea id="q13" data-q="13" data-sec="sec-3" data-title="Формы и защита от ботов" placeholder="Как работают формы на сайте и есть ли защита от спама"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Раздел 4 -->
+        <section class="section" id="sec-4" data-section="sec-4">
+          <div class="section-head">
+            <span class="section-num">4</span>
+            <h2 class="section-title">Прошлый опыт, материалы и требования к текстам</h2>
+          </div>
+
+          <div class="q-list">
+            <div class="field">
+              <label class="field-label" for="q14"><span class="q-num">14.</span><span>Предыдущий опыт в Директе</span></label>
+              <p class="field-hint">Запускали ли рекламу раньше: что приносило заявки, а что сливало бюджет. Есть ли доступ к старому кабинету и база существующих клиентов (для ретаргетинга или исключения из показов).</p>
+              <div class="input-wrap">
+                <textarea id="q14" data-q="14" data-sec="sec-4" data-title="Предыдущий опыт в Директе" placeholder="Что пробовали раньше, есть ли статистика и клиентская база"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="q15"><span class="q-num">15.</span><span>Визуалы для объявлений</span></label>
+              <p class="field-hint">Есть ли живые фото, видео, логотип и брендбук — или готовим креативы с нуля.</p>
+              <div class="input-wrap">
+                <textarea id="q15" data-q="15" data-sec="sec-4" data-title="Визуалы для объявлений" placeholder="Ссылки на папку с фото/логотипом или пометка, что собираем с нуля"></textarea>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="q16"><span class="q-num">16.</span><span>Иностранные слова в названии и оффере</span></label>
+              <p class="field-hint">С 1 марта 2026 года действуют требования закона о русском языке в рекламе. Есть ли в названии бренда, оффере или на сайте слова на латинице без русского аналога — и зарегистрированы ли они как товарный знак.</p>
+              <div class="input-wrap">
+                <textarea id="q16" data-q="16" data-sec="sec-4" data-title="Иностранные слова и товарный знак" placeholder="Есть ли латиница в бренде/оффере и зарегистрирован ли товарный знак"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Раздел 5 -->
+        <section class="section" id="sec-5" data-section="sec-5">
+          <div class="section-head">
+            <span class="section-num">5</span>
+            <h2 class="section-title">Доступы для старта</h2>
+          </div>
+
+          <div class="check-list">
+            <label class="check-item">
+              <input type="checkbox" data-check="c1" data-sec="sec-5" data-title="Кабинет Яндекс.Директа (с данными рекламодателя для маркировки)">
+              <span class="check-text">
+                <span class="check-title">Кабинет Яндекс.Директа</span>
+                <span class="check-desc">С заполненными данными рекламодателя для маркировки</span>
+              </span>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" data-check="c2" data-sec="sec-5" data-title="Полный доступ к счётчику Яндекс.Метрики и карточке Яндекс Бизнеса">
+              <span class="check-text">
+                <span class="check-title">Полный доступ к счётчику Яндекс.Метрики</span>
+                <span class="check-desc">И к карточке Яндекс Бизнеса (если есть) под тем же Яндекс-аккаунтом</span>
+              </span>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" data-check="c3" data-sec="sec-5" data-title="Подключение API / OAuth-токен для MCP">
+              <span class="check-text">
+                <span class="check-title">Подключение API и OAuth-токен</span>
+                <span class="check-desc">По отдельной инструкции для подключения MCP</span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Действия -->
+        <div class="actions-box">
+          <p class="actions-note">Когда закончите, скопируйте ответы одной кнопкой и отправьте мне в мессенджер — или сохраните текстовым файлом.</p>
+          <div class="actions-row">
+            <button type="button" class="btn btn-primary" id="copyBtn">Скопировать ответы</button>
+            <button type="button" class="btn btn-secondary" id="downloadBtn">Скачать .txt</button>
+            <button type="button" class="btn btn-ghost" id="resetBtn">Очистить форму</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'yd-brief-v1';
+      const textareas = Array.from(document.querySelectorAll('textarea[data-q]'));
+      const metaInputs = Array.from(document.querySelectorAll('input[data-key]'));
+      const checkboxes = Array.from(document.querySelectorAll('input[data-check]'));
+
+      const progressFill = document.getElementById('progressFill');
+      const railDone = document.getElementById('railDone');
+      const mobileCount = document.getElementById('mobileCount');
+      const copyBtn = document.getElementById('copyBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2600);
+      }
+
+      function autoResize(el) {
+        el.style.height = 'auto';
+        el.style.height = Math.max(74, el.scrollHeight) + 'px';
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          metaInputs.forEach(el => {
+            if (typeof data[el.dataset.key] === 'string') el.value = data[el.dataset.key];
+          });
+          textareas.forEach(el => {
+            const key = 'q' + el.dataset.q;
+            if (typeof data[key] === 'string') {
+              el.value = data[key];
+              autoResize(el);
+            }
+          });
+          checkboxes.forEach(el => {
+            if (typeof data[el.dataset.check] === 'boolean') el.checked = data[el.dataset.check];
+          });
+        } catch (e) {}
+      }
+
+      function saveState() {
+        const data = {};
+        metaInputs.forEach(el => { data[el.dataset.key] = el.value; });
+        textareas.forEach(el => { data['q' + el.dataset.q] = el.value; });
+        checkboxes.forEach(el => { data[el.dataset.check] = el.checked; });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function updateProgress() {
+        const totalQ = textareas.length;
+        let filledQ = 0;
+
+        const secTotals = { 'sec-1': 5, 'sec-2': 5, 'sec-3': 3, 'sec-4': 3, 'sec-5': 3 };
+        const secDone = { 'sec-1': 0, 'sec-2': 0, 'sec-3': 0, 'sec-4': 0, 'sec-5': 0 };
+
+        textareas.forEach(el => {
+          const hasVal = el.value.trim().length > 0;
+          el.closest('.field').classList.toggle('is-filled', hasVal);
+          if (hasVal) {
+            filledQ++;
+            secDone[el.dataset.sec]++;
+          }
+        });
+
+        checkboxes.forEach(el => {
+          if (el.checked) secDone[el.dataset.sec]++;
+        });
+
+        const pct = Math.round((filledQ / totalQ) * 100);
+        progressFill.style.width = pct + '%';
+        railDone.textContent = filledQ;
+        mobileCount.textContent = filledQ + ' из ' + totalQ;
+
+        Object.keys(secTotals).forEach(sec => {
+          const pill = document.querySelector('[data-sec-pill="' + sec + '"]');
+          if (!pill) return;
+          const done = secDone[sec];
+          const total = secTotals[sec];
+          pill.textContent = done + '/' + total;
+          pill.classList.toggle('is-done', done === total);
+        });
+      }
+
+      function buildExportText() {
+        const lines = [];
+        lines.push('БРИФ НА ЗАПУСК РЕКЛАМЫ В ЯНДЕКС.ДИРЕКТЕ');
+        const company = document.getElementById('meta-company').value.trim();
+        const contact = document.getElementById('meta-contact').value.trim();
+        if (company) lines.push('Проект / сайт: ' + company);
+        if (contact) lines.push('Заполнил(а): ' + contact);
+        lines.push('Дата: ' + new Date().toLocaleDateString('ru-RU'));
+        lines.push('');
+
+        const sections = [
+          { id: 'sec-1', title: '1. Продукт, оффер и экономика' },
+          { id: 'sec-2', title: '2. Целевая аудитория, конкуренты и рамки' },
+          { id: 'sec-3', title: '3. Яндекс.Метрика, заявки и защита от ложных конверсий' },
+          { id: 'sec-4', title: '4. Прошлый опыт, материалы и требования к текстам' }
+        ];
+
+        sections.forEach(sec => {
+          lines.push('=== ' + sec.title + ' ===');
+          textareas
+            .filter(el => el.dataset.sec === sec.id)
+            .forEach(el => {
+              const ans = el.value.trim() || '—';
+              lines.push(el.dataset.q + '. ' + el.dataset.title + ':');
+              lines.push(ans);
+              lines.push('');
+            });
+        });
+
+        lines.push('=== 5. Доступы для старта ===');
+        checkboxes.forEach(el => {
+          lines.push((el.checked ? '[x] ' : '[ ] ') + el.dataset.title);
+        });
+
+        return lines.join('\n').trim() + '\n';
+      }
+
+      textareas.forEach(el => {
+        el.addEventListener('input', () => {
+          autoResize(el);
+          saveState();
+          updateProgress();
+        });
+      });
+
+      metaInputs.forEach(el => {
+        el.addEventListener('input', saveState);
+      });
+
+      checkboxes.forEach(el => {
+        el.addEventListener('change', () => {
+          saveState();
+          updateProgress();
+        });
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        const text = buildExportText();
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (e) {
+          const tmp = document.createElement('textarea');
+          tmp.value = text;
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          document.body.removeChild(tmp);
+        }
+        copyBtn.textContent = 'Скопировано';
+        copyBtn.classList.add('is-copied');
+        showToast('Ответы скопированы — можно вставить в сообщение');
+        setTimeout(() => {
+          copyBtn.textContent = 'Скопировать ответы';
+          copyBtn.classList.remove('is-copied');
+        }, 2200);
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        const text = buildExportText();
+        const company = document.getElementById('meta-company').value.trim();
+        const slug = company
+          ? '-' + company.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 32)
+          : '';
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'brif-direkt' + slug + '.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Файл с ответами скачан');
+      });
+
+      resetBtn.addEventListener('click', () => {
+        if (!confirm('Очистить все заполненные поля?')) return;
+        metaInputs.forEach(el => { el.value = ''; });
+        textareas.forEach(el => { el.value = ''; autoResize(el); });
+        checkboxes.forEach(el => { el.checked = false; });
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        updateProgress();
+        showToast('Форма очищена');
+      });
+
+      /* Active section highlight on scroll */
+      const sectionEls = Array.from(document.querySelectorAll('section[data-section]'));
+      const railLinks = Array.from(document.querySelectorAll('.rail-link'));
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            railLinks.forEach(link => {
+              link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+            });
+          });
+        }, { rootMargin: '-18% 0px -68% 0px' });
+        sectionEls.forEach(sec => io.observe(sec));
+      }
+
+      loadState();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
